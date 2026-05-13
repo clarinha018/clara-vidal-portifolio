@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Formulário Interativo</title>
+</head>
+<body> 
+    <section class="containerPai">
+        <div class="card loginActive">
+            <div class="esquerda">
+                <div class="formLogin">
+                    <h2>Fazer Login</h2>
+                    <form>
+                        <input type="email" name="email" placeholder="E-mail">
+                        <input type="password" name="senha" placeholder="Senha">
+                        <button type="submit">Entrar</button>
+                    </form>
+                </div>
+                <div class="facaLogin">
+                    <h2>Já tem </br>uma Conta?</h2>
+                    <button class="loginButton">Faça Login</button>
+                </div>
+            </div>
+            <div class="direita">
+                <div class="formCadastro">
+                    <h2>Cadastro</h2>
+                    <form>
+                        <input type="text" placeholder="Nome">
+                        <input type="email" placeholder="E-mail">
+                            <select name="cargo" id="cargo">
+                                <option value="setor" disabled selected>Setor</option>
+                                <option value="secretaria">Secretaria</option>
+                                <option value="professor">Professor(a)</option>
+                                <option value="direcao">Direção</option>
+                            </select>
+                        <input type="password" placeholder="Senha">
+                        <button type="submit">cadastrar</button>
+                    </form>
+                </div>
+                <div class="facaCadastro">
+                    <h2>Não tem </br>uma Conta? </h2>
+                    <button class="cadastroButton">Cadastre-se</button>
+                </div>
+            </div>
+        </div>
+    </section>
+<script src="script.js"></script>
+</body>
+</html>
+
+

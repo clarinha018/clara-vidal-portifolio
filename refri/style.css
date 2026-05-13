@@ -1,0 +1,101 @@
+/* Reset Básico para remover margens e garantir o tamanho correto */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+main {
+    width: 100vw;
+    height: 100vh;
+    position: relative; /* Define a referência para os itens absolutos */
+}
+
+/* Configuração dos Itens */
+.item {
+    display: none; /* Esconde todos os itens por padrão [1] */
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden; /* Impede barras de rolagem causadas por imagens grandes [6] */
+    background-color: var(--background); /* Recebe a cor definida no HTML [7] */
+}
+
+.item.active {
+    display: block; /* Mostra apenas o item que possui a classe active [1] */
+}
+
+/* Título (Camada de trás - Z-index padrão 0) */
+.item .title {
+    font-size: 12rem; /* Tamanho grande conforme o vídeo [8] */
+    color: white;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: bold;
+    text-transform: uppercase; /* Deixa o texto em caixa alta [8] */
+    
+    /* Mágica da centralização absoluta (Minuto 15:00-17:00) [9] */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%); /* Centraliza o texto exatamente no meio [9] */
+}
+
+/* Fruta (Camada da FRENTE - Z-index 3) */
+.item .refri {
+    width: 90%; /* Deve ser grande para cobrir parte do layout [3] */
+    position: absolute;
+    top: 0; /* Começa no topo da tela [3] */
+    left: 50%;
+    transform: translateX(-50%); /* Centraliza apenas horizontalmente [3] */
+    z-index: 3; /* Fica à frente da latinha e do título [3] */
+}
+
+/* Latinha (Camada do MEIO - Z-index 2) */
+.item .fruit {
+    width: 600px; /* Tamanho ajustado para não esconder todo o texto [3] */
+    z-index: 2; /* Fica entre o título e a fruta [3] */
+    
+    /* Mesmo truque de centralização do título [10] */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Estilização das Setas (IDs do seu HTML) */
+#prev, #next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%); /* Centraliza verticalmente nas laterais */
+    width: 50px;
+    height: 50px;
+    background-color: rgba(238, 238, 238, 0.6); /* Cor semi-transparente [11] */
+    border: 1px solid white;
+    color: white;
+    cursor: pointer;
+    z-index: 100; /* Garante que os botões fiquem clicáveis sobre tudo [12] */
+    border-radius: 50%; /* Torna as setas redondas [12] */
+}
+
+#prev { left: 30px; }
+#next { right: 30px; }
+
+/* Animação de Entrada (Keyframes mostrados no final do tutorial) */
+@keyframes toActive {
+    from {
+        top: 100%; /* Inicia abaixo da tela [4] */
+        opacity: 0; /* Inicia transparente [4] */
+    }
+}
+
+/* Aplica a animação quando o item ganha a classe active */
+.item.active .fruit, 
+.item.active .refri {
+    animation: toActive 0.6s ease-in-out 1; /* Faz os elementos "subirem" [4] */
+}
+
+.item.active .title {
+    animation: toActive 0.5s ease-in-out 1;
+}
